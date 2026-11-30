@@ -9,13 +9,19 @@ class AvisController {
     $u = exiger_connexion();
     $annonce = Annonce::trouver((int) ($_GET['id'] ?? $_POST['id'] ?? 0));
 
-    $auteur = null;
-    if ($annonce && $annonce['statut'] === 'terminee') {
-      if ($u['id_proprietaire'] === (int) $annonce['id_proprietaire_annonce']) $auteur = 'proprietaire';
-      elseif ($u['id_gardien'] && $u['id_gardien'] === (int) $annonce['id_gardien_annonce']) $auteur = 'gardien';
+    if (!$annonce) {
+      erreur(404, "Cette garde n'existe pas.");
     }
+
+    // Seuls le propriétaire de l'annonce et le gardien retenu peuvent la noter
+    $auteur = null;
+    if ($u['id_proprietaire'] === (int) $annonce['id_proprietaire_annonce']) $auteur = 'proprietaire';
+    elseif ($u['id_gardien'] && $u['id_gardien'] === (int) $annonce['id_gardien_annonce']) $auteur = 'gardien';
     if (!$auteur) {
-      flash('Vous ne pouvez pas noter cette garde.', 'erreur');
+      erreur(403, "Vous n'avez pas le droit de noter cette garde.");
+    }
+    if ($annonce['statut'] !== 'terminee') {
+      flash("Cette garde n'est pas encore terminée.", 'erreur');
       redirect('espace');
     }
     $retour = $auteur === 'proprietaire' ? ['espace_proprietaire', ['tab' => 'historique']]

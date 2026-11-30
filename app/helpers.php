@@ -15,6 +15,17 @@ function redirect(string $action, array $params = []): never {
   exit;
 }
 
+/**
+ * Affiche une page d'erreur (403 ou 404) avec le bon code HTTP, puis arrête le script.
+ * $message permet de remplacer le texte par défaut de la page.
+ */
+function erreur(int $code, ?string $message = null): never {
+  if (!in_array($code, [403, 404], true)) $code = 404;
+  http_response_code($code);
+  vue("erreurs/$code", ['message' => $message, 'page' => '']);
+  exit;
+}
+
 /** Affiche une vue dans un gabarit (main, espace ou auth). */
 function vue(string $nom, array $donnees = [], string $gabarit = 'main'): void {
   extract($donnees);
@@ -124,8 +135,7 @@ function exiger_connexion(): array {
 function exiger_proprietaire(): int {
   $u = exiger_connexion();
   if (!$u['id_proprietaire']) {
-    flash('Cette page est réservée aux propriétaires.', 'erreur');
-    redirect('espace');
+    erreur(403, 'Cette page est réservée aux propriétaires.');
   }
   return $u['id_proprietaire'];
 }
@@ -134,8 +144,7 @@ function exiger_proprietaire(): int {
 function exiger_gardien(): int {
   $u = exiger_connexion();
   if (!$u['id_gardien']) {
-    flash('Cette page est réservée aux gardiens.', 'erreur');
-    redirect('espace');
+    erreur(403, 'Cette page est réservée aux gardiens.');
   }
   return $u['id_gardien'];
 }
@@ -143,8 +152,7 @@ function exiger_gardien(): int {
 function exiger_admin(): void {
   $u = exiger_connexion();
   if (!$u['admin']) {
-    flash('Accès réservé aux administrateurs.', 'erreur');
-    redirect('accueil');
+    erreur(403, 'Cette page est réservée aux administrateurs.');
   }
 }
 

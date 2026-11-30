@@ -29,8 +29,7 @@ class AnnonceController {
   public function detail(): void {
     $annonce = Annonce::trouver((int) ($_GET['id'] ?? 0));
     if (!$annonce) {
-      flash("Cette annonce n'existe pas.", 'erreur');
-      redirect('annonces');
+      erreur(404, "Cette annonce n'existe pas ou a été supprimée.");
     }
     $u = utilisateur();
     vue('annonces/detail', [
@@ -46,8 +45,7 @@ class AnnonceController {
   public function profilGardien(): void {
     $gardien = Gardien::trouver((int) ($_GET['id'] ?? 0));
     if (!$gardien) {
-      flash("Ce gardien n'existe pas.", 'erreur');
-      redirect('accueil');
+      erreur(404, "Ce gardien n'existe pas.");
     }
     vue('gardien', [
       'gardien' => $gardien,
