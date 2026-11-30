@@ -30,8 +30,10 @@ class CandidatureController {
     $idProprio = exiger_proprietaire();
     $c = Candidature::trouver((int) post('id'));
 
-    if (!$c || (int) $c['id_proprietaire_annonce'] !== $idProprio) {
-      flash('Candidature introuvable.', 'erreur');
+    if (!$c) {
+      erreur(404, 'Cette candidature est introuvable.');
+    } elseif ((int) $c['id_proprietaire_annonce'] !== $idProprio) {
+      erreur(403, "Cette candidature ne concerne pas l'une de vos annonces.");
     } elseif ($c['statut'] !== 'en_attente' || $c['statut_annonce'] !== 'ouverte') {
       flash('Cette candidature a déjà été traitée.', 'erreur');
     } else {

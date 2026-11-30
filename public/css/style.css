@@ -260,3 +260,9 @@ input, textarea, select, button { font: inherit; }
   .espace-contenu, .auth-droite { padding: 24px 16px; }
   h1, .hero h1 { font-size: 24px; }
 }
+
+/* ---------- Pages d'erreur (403 / 404) ---------- */
+.erreur-page { text-align: center; padding: 48px 24px; margin-top: 24px; }
+.erreur-emoji { font-size: 40px; }
+.erreur-code { font-size: 72px; font-weight: 700; line-height: 1; color: var(--vert); margin: 8px 0 12px; }
+.erreur-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }

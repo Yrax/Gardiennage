@@ -42,5 +42,5 @@ match ($action) {
   'espace_gardien'   => (new EspaceController())->gardien(),
   'admin'            => (new EspaceController())->admin(),
 
-  default            => (new AnnonceController())->accueil(),
+  default            => erreur(404),
 };
